@@ -1,0 +1,1787 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Meta Tags -->
+    <meta name="title" content="ThumbGrab Pro - تحميل صور YouTube المصغرة فوراً">
+    <meta name="description" content="حمّل أي صورة مصغرة من YouTube بجميع الجودات - HD، Full HD، وأقصى دقة. أداة مجانية بدون تسجيل وبدون API.">
+    <meta name="keywords" content="تحميل صور يوتيوب, YouTube thumbnail downloader, صور مصغرة يوتيوب, thumbnail extractor">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="ThumbGrab Pro">
+    <meta name="language" content="Arabic, English">
+    
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://thumbgrabpro.com/">
+    <meta property="og:title" content="ThumbGrab Pro - تحميل صور YouTube المصغرة فوراً">
+    <meta property="og:description" content="حمّل أي صورة مصغرة من YouTube بجميع الجودات. أداة مجانية بالكامل.">
+    <meta property="og:image" content="https://thumbgrabpro.com/og-image.jpg">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="ThumbGrab Pro - تحميل صور YouTube المصغرة">
+    <meta name="twitter:description" content="أداة مجانية لتحميل صور YouTube المصغرة بجميع الجودات">
+    
+    <link rel="canonical" href="https://thumbgrabpro.com/">
+    
+    <title>ThumbGrab Pro - تحميل صور YouTube المصغرة فوراً | أداة مجانية</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ============================================
+           THUMBGRAB PRO - COMPLETE CSS
+           Premium Dark/Light Theme - Arabic RTL Support
+           ============================================ */
+        
+        :root[data-theme="dark"] {
+            --bg: #080b12;
+            --bg2: #0e1420;
+            --bg3: #141c2e;
+            --border: rgba(99, 120, 255, 0.13);
+            --border2: rgba(99, 120, 255, 0.28);
+            --text: #e8eeff;
+            --text2: #8a9bc4;
+            --text3: #4a5a82;
+            --accent: #5b7eff;
+            --accent2: #8b5cf6;
+            --accent-glow: rgba(91, 126, 255, 0.22);
+            --card: #0e1420;
+            --card-hover: #131b2e;
+            --input-bg: #0d1320;
+            --tag-bg: rgba(91, 126, 255, 0.12);
+            --shadow: 0 8px 40px rgba(0, 0, 0, 0.55);
+            --green: #22c55e;
+            --red: #ef4444;
+            --gradient-1: linear-gradient(135deg, #5b7eff, #8b5cf6);
+            --gradient-2: linear-gradient(135deg, #fd79a8, #e84393);
+            --gradient-3: linear-gradient(135deg, #00b894, #00cec9);
+            --header-bg: rgba(8, 11, 18, 0.75);
+            --footer-bg: #0e1420;
+        }
+        
+        :root[data-theme="light"] {
+            --bg: #f0f3ff;
+            --bg2: #ffffff;
+            --bg3: #e8edff;
+            --border: rgba(91, 126, 255, 0.15);
+            --border2: rgba(91, 126, 255, 0.32);
+            --text: #0d1628;
+            --text2: #4a5a82;
+            --text3: #8a9bc4;
+            --accent: #3b5bff;
+            --accent2: #7c3aed;
+            --accent-glow: rgba(59, 91, 255, 0.16);
+            --card: #ffffff;
+            --card-hover: #f5f8ff;
+            --input-bg: #f5f7ff;
+            --tag-bg: rgba(59, 91, 255, 0.08);
+            --shadow: 0 8px 40px rgba(59, 91, 255, 0.1);
+            --green: #16a34a;
+            --red: #dc2626;
+            --gradient-1: linear-gradient(135deg, #3b5bff, #7c3aed);
+            --header-bg: rgba(240, 243, 255, 0.85);
+            --footer-bg: #ffffff;
+        }
+        
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: background 0.3s, color 0.3s;
+            line-height: 1.6;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: linear-gradient(var(--border) 1px, transparent 1px),
+                              linear-gradient(90deg, var(--border) 1px, transparent 1px);
+            background-size: 44px 44px;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.5;
+        }
+        
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(ellipse 90% 55% at 50% 0%, var(--accent-glow), transparent 68%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 20px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent2); }
+        
+        /* ========== HEADER ========== */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 36px;
+            border-bottom: 1px solid var(--border);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            background: var(--header-bg);
+            transition: all 0.3s;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: 1.3rem;
+            letter-spacing: -0.02em;
+            color: var(--text);
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--gradient-1);
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            box-shadow: 0 0 18px var(--accent-glow);
+            flex-shrink: 0;
+        }
+        
+        .logo span { color: var(--accent); }
+        
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            list-style: none;
+        }
+        
+        .nav-menu a {
+            color: var(--text2);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+            position: relative;
+        }
+        
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.2s;
+        }
+        
+        .nav-menu a:hover,
+        .nav-menu a.active { color: var(--text); }
+        .nav-menu a:hover::after,
+        .nav-menu a.active::after { width: 100%; }
+        
+        .header-right { display: flex; align-items: center; gap: 12px; }
+        
+        .badge {
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            padding: 4px 12px;
+            border-radius: 20px;
+            background: var(--tag-bg);
+            color: var(--accent);
+            border: 1px solid var(--border2);
+            text-transform: uppercase;
+        }
+        
+        .theme-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: var(--bg3);
+            border: 1px solid var(--border);
+            color: var(--text2);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            transition: all 0.2s;
+        }
+        
+        .theme-btn:hover { border-color: var(--accent); color: var(--accent); transform: rotate(20deg); }
+        
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 5px;
+        }
+        
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--text);
+            border-radius: 20px;
+            transition: all 0.3s;
+        }
+        
+        /* ========== HERO ========== */
+        .hero {
+            position: relative;
+            z-index: 5;
+            text-align: center;
+            padding: 70px 20px 50px;
+        }
+        
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--accent);
+            padding: 6px 16px;
+            border-radius: 20px;
+            background: var(--tag-bg);
+            border: 1px solid var(--border2);
+            margin-bottom: 24px;
+        }
+        
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--green);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.5); }
+        }
+        
+        h1 {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: clamp(2rem, 5vw, 3.6rem);
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+            margin-bottom: 18px;
+        }
+        
+        h1 .grad {
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-sub {
+            font-size: 1.05rem;
+            color: var(--text2);
+            max-width: 600px;
+            margin: 0 auto 40px;
+            line-height: 1.8;
+        }
+        
+        /* ========== INPUT ========== */
+        .input-outer { max-width: 700px; margin: 0 auto; }
+        
+        .input-wrap {
+            display: flex;
+            background: var(--input-bg);
+            border: 1.5px solid var(--border2);
+            border-radius: 14px;
+            overflow: hidden;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 28px rgba(0, 0, 0, 0.3);
+        }
+        
+        .input-wrap:focus-within {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px var(--accent-glow), 0 4px 28px rgba(0, 0, 0, 0.35);
+        }
+        
+        .yt-icon {
+            display: flex;
+            align-items: center;
+            padding: 0 16px;
+            color: #ff4444;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+            user-select: none;
+        }
+        
+        #urlInput {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: var(--text);
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.95rem;
+            padding: 16px 10px 16px 0;
+            direction: ltr;
+            text-align: left;
+        }
+        
+        #urlInput::placeholder { color: var(--text3); }
+        
+        .grab-btn {
+            flex-shrink: 0;
+            background: var(--gradient-1);
+            border: none;
+            color: #fff;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            font-size: 0.92rem;
+            padding: 0 28px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: opacity 0.2s, transform 0.15s;
+            white-space: nowrap;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .grab-btn::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), transparent);
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+        
+        .grab-btn:hover::after { opacity: 1; }
+        .grab-btn:active { transform: scale(0.97); }
+        .grab-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .grab-btn:disabled:active { transform: none; }
+        
+        /* ========== ERROR ========== */
+        .err-box {
+            margin-top: 14px;
+            padding: 14px 18px;
+            border-radius: 10px;
+            background: rgba(239, 68, 68, 0.09);
+            border: 1px solid rgba(239, 68, 68, 0.28);
+            color: #fca5a5;
+            font-size: 0.87rem;
+            display: none;
+            align-items: center;
+            gap: 10px;
+            text-align: right;
+        }
+        
+        .err-box.show { display: flex; }
+        .err-icon { font-size: 1.2rem; flex-shrink: 0; }
+        
+        /* ========== LOADER ========== */
+        .loader {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            padding: 60px 20px;
+            position: relative;
+            z-index: 5;
+        }
+        
+        .loader.on { display: flex; }
+        
+        .spinner {
+            width: 44px;
+            height: 44px;
+            border: 3px solid var(--border);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 0.75s linear infinite;
+        }
+        
+        @keyframes spin { to { transform: rotate(360deg); } }
+        
+        .loader p { color: var(--text2); font-size: 0.95rem; font-weight: 600; }
+        .loader-sub { color: var(--text3); font-size: 0.8rem; }
+        
+        /* ========== STATS ========== */
+        .stats-bar {
+            display: none;
+            justify-content: center;
+            gap: 32px;
+            max-width: 680px;
+            margin: 8px auto 0;
+            padding: 20px;
+            position: relative;
+            z-index: 5;
+            flex-wrap: wrap;
+        }
+        
+        .stats-bar.show { display: flex; }
+        
+        .stat { text-align: center; }
+        .stat-num { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.4rem; color: var(--accent); }
+        .stat-label { font-size: 0.72rem; color: var(--text3); margin-top: 2px; }
+        
+        /* ========== RESULTS ========== */
+        #results {
+            position: relative;
+            z-index: 5;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px 80px;
+        }
+        
+        .results-hdr {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        
+        .results-title {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .results-title code { color: var(--accent); font-size: 0.9rem; direction: ltr; }
+        
+        .results-count {
+            font-size: 0.78rem;
+            color: var(--text2);
+            background: var(--tag-bg);
+            border: 1px solid var(--border);
+            padding: 5px 12px;
+            border-radius: 20px;
+        }
+        
+        .vid-bar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding: 14px 18px;
+            border-radius: 11px;
+            background: var(--bg3);
+            border: 1px solid var(--border);
+            margin-bottom: 28px;
+            font-size: 0.85rem;
+            color: var(--text2);
+        }
+        
+        .vid-bar code { color: var(--accent); font-size: 0.85rem; word-break: break-all; direction: ltr; }
+        
+        .download-all-btn {
+            background: var(--gradient-1);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .download-all-btn:hover { opacity: 0.9; transform: translateY(-2px); }
+        .download-all-btn:disabled { opacity: 0.5; cursor: wait; }
+        
+        /* ========== CARDS GRID ========== */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 22px;
+        }
+        
+        .thumb-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(18px) scale(0.97);
+            animation: cardIn 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+            box-shadow: var(--shadow);
+            transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s, background 0.25s;
+        }
+        
+        @keyframes cardIn { to { opacity: 1; transform: translateY(0) scale(1); } }
+        
+        .thumb-card:hover {
+            transform: translateY(-6px) scale(1.02);
+            border-color: var(--border2);
+            background: var(--card-hover);
+            box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45), 0 0 0 1px var(--border2);
+        }
+        
+        .img-wrap {
+            position: relative;
+            overflow: hidden;
+            background: var(--bg3);
+            aspect-ratio: 16/9;
+            cursor: zoom-in;
+        }
+        
+        .img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.35s;
+        }
+        
+        .thumb-card:hover .img-wrap img { transform: scale(1.05); }
+        
+        .qbadge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: 0.7rem;
+            letter-spacing: 0.07em;
+            padding: 4px 10px;
+            border-radius: 20px;
+            backdrop-filter: blur(8px);
+            border: 1px solid;
+        }
+        
+        .qbadge.maxres { background: rgba(91, 126, 255, 0.85); border-color: rgba(91, 126, 255, 0.4); color: #fff; }
+        .qbadge.hq { background: rgba(139, 92, 246, 0.85); border-color: rgba(139, 92, 246, 0.4); color: #fff; }
+        .qbadge.mq { background: rgba(20, 100, 200, 0.85); border-color: rgba(20, 100, 200, 0.4); color: #fff; }
+        .qbadge.sd { background: rgba(30, 40, 80, 0.85); border-color: rgba(99, 120, 255, 0.25); color: #aab4d4; }
+        
+        .res-tag {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            font-size: 0.65rem;
+            color: rgba(255, 255, 255, 0.8);
+            background: rgba(0, 0, 0, 0.65);
+            padding: 3px 8px;
+            border-radius: 6px;
+            backdrop-filter: blur(4px);
+        }
+        
+        .card-body { padding: 16px 18px; }
+        .card-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.92rem; margin-bottom: 4px; }
+        .card-url {
+            font-size: 0.72rem;
+            color: var(--text3);
+            margin-bottom: 16px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            direction: ltr;
+        }
+        
+        .card-actions { display: flex; gap: 8px; }
+        
+        .abtn {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            padding: 10px 12px;
+            border-radius: 9px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 600;
+            font-size: 0.78rem;
+            cursor: pointer;
+            border: none;
+            transition: all 0.18s;
+            white-space: nowrap;
+        }
+        
+        .abtn.open { background: var(--tag-bg); color: var(--accent); border: 1px solid var(--border2); }
+        .abtn.open:hover { background: rgba(91, 126, 255, 0.22); border-color: var(--accent); }
+        .abtn.dl { background: var(--gradient-1); color: #fff; }
+        .abtn.dl:hover { opacity: 0.9; transform: scale(1.03); }
+        .abtn.dl:disabled { opacity: 0.5; cursor: wait; transform: none; }
+        .abtn.cp {
+            flex: 0 0 auto;
+            padding: 10px 14px;
+            background: var(--bg3);
+            color: var(--text2);
+            border: 1px solid var(--border);
+        }
+        .abtn.cp:hover { border-color: var(--accent); color: var(--accent); }
+        .abtn.cp.copied { color: var(--green); border-color: rgba(34, 197, 94, 0.4); background: rgba(34, 197, 94, 0.08); }
+        
+        /* ========== EMPTY STATE ========== */
+        .empty-state {
+            text-align: center;
+            padding: 80px 20px;
+            position: relative;
+            z-index: 5;
+            color: var(--text3);
+        }
+        
+        .empty-icon { font-size: 3.5rem; margin-bottom: 16px; opacity: 0.5; }
+        .empty-state h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.2rem; color: var(--text2); margin-bottom: 8px; }
+        .empty-state p { margin-bottom: 20px; }
+        
+        .supported-urls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.8rem;
+            color: var(--text3);
+        }
+        
+        .supported-urls code {
+            background: var(--tag-bg);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            direction: ltr;
+        }
+        
+        /* ========== LIGHTBOX ========== */
+        .lb {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.2s;
+        }
+        
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .lb.on { display: flex; }
+        
+        .lb img {
+            max-width: 92vw;
+            max-height: 85vh;
+            border-radius: 12px;
+            box-shadow: 0 20px 80px rgba(0, 0, 0, 0.8);
+            transition: transform 0.3s;
+        }
+        
+        .lb-close {
+            position: fixed;
+            top: 20px;
+            right: 24px;
+            z-index: 1001;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: background 0.2s;
+        }
+        
+        .lb-close:hover { background: rgba(255, 255, 255, 0.25); }
+        
+        .lb-controls {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1001;
+            display: flex;
+            gap: 12px;
+        }
+        
+        .lb-zoom-btn {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            padding: 10px 18px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.2s;
+        }
+        
+        .lb-zoom-btn:hover { background: rgba(255, 255, 255, 0.25); }
+        
+        /* ========== TOOLS SECTION ========== */
+        .tools-section {
+            position: relative;
+            z-index: 5;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 24px;
+        }
+        
+        .tools-section h2 {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+        
+        .section-sub { text-align: center; color: var(--text2); margin-bottom: 40px; font-size: 1rem; }
+        
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 20px;
+        }
+        
+        .tool-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px 22px;
+            text-decoration: none;
+            color: var(--text);
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 14px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .tool-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-1);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+        
+        .tool-card:hover { transform: translateY(-8px); border-color: var(--border2); box-shadow: var(--shadow); }
+        .tool-card:hover::before { transform: scaleX(1); }
+        
+        .tool-icon {
+            width: 55px;
+            height: 55px;
+            background: var(--gradient-1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        
+        .tool-card h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; }
+        .tool-card p { color: var(--text2); font-size: 0.85rem; line-height: 1.6; }
+        
+        /* ========== AD CONTAINERS ========== */
+        .ad-container {
+            position: relative;
+            z-index: 5;
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 24px;
+        }
+        
+        .ad-placeholder {
+            background: var(--card);
+            border: 2px dashed var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            text-align: center;
+            color: var(--text3);
+            font-size: 0.85rem;
+            min-height: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* ========== PAGE CONTENT ========== */
+        .page-section { display: block; }
+        .page-section[style*="display:none"] { display: none !important; }
+        
+        .page-content {
+            position: relative;
+            z-index: 5;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 100px 24px 60px;
+        }
+        
+        .page-content h1 {
+            font-family: 'Syne', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 24px;
+        }
+        
+        .page-content h2 {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.5rem;
+            color: var(--accent);
+            margin: 32px 0 16px;
+        }
+        
+        .page-content p {
+            color: var(--text2);
+            line-height: 2;
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+        }
+        
+        .page-content ul {
+            color: var(--text2);
+            line-height: 2.2;
+            padding-right: 20px;
+            list-style: none;
+        }
+        
+        .page-content ul li { padding: 4px 0; }
+        .page-content ul li::before { content: '✅ '; }
+        
+        /* Contact Form */
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 600px;
+        }
+        
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px 16px;
+            background: var(--input-bg);
+            border: 1px solid var(--border2);
+            border-radius: 10px;
+            color: var(--text);
+            font-family: 'Cairo', sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.2s;
+        }
+        
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+        
+        .contact-form textarea { resize: vertical; min-height: 120px; }
+        .contact-form label { font-weight: 600; color: var(--text2); }
+        .contact-form button {
+            background: var(--gradient-1);
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 10px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .contact-form button:hover { opacity: 0.9; transform: translateY(-2px); }
+        
+        /* FAQ */
+        .faq-list { display: flex; flex-direction: column; gap: 16px; }
+        .faq-item {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px 24px;
+        }
+        .faq-item h3 { font-family: 'Syne', sans-serif; color: var(--accent); margin-bottom: 8px; }
+        .faq-item p { color: var(--text2); line-height: 1.8; }
+        
+        /* Blog */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 24px;
+        }
+        
+        .blog-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+        }
+        
+        .blog-card .blog-date { color: var(--accent); font-size: 0.85rem; margin-bottom: 8px; }
+        .blog-card h3 { font-family: 'Syne', sans-serif; margin: 12px 0; }
+        .blog-card p { color: var(--text2); line-height: 1.8; }
+        .blog-card .read-more { color: var(--accent); text-decoration: none; font-weight: 600; }
+        
+        /* ========== FOOTER ========== */
+        footer {
+            position: relative;
+            z-index: 5;
+            border-top: 1px solid var(--border);
+            padding: 40px 24px 20px;
+            background: var(--footer-bg);
+        }
+        
+        .footer-content { max-width: 1200px; margin: 0 auto; }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 32px;
+            margin-bottom: 32px;
+        }
+        
+        .footer-col h4 {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 16px;
+            font-size: 1rem;
+        }
+        
+        .footer-col p { color: var(--text2); font-size: 0.85rem; line-height: 1.8; }
+        
+        .footer-col a {
+            display: block;
+            color: var(--text2);
+            text-decoration: none;
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+            transition: color 0.2s;
+        }
+        
+        .footer-col a:hover { color: var(--accent); padding-right: 5px; }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            color: var(--text3);
+            font-size: 0.8rem;
+        }
+        
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 1024px) {
+            .tools-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        
+        @media (max-width: 768px) {
+            header { padding: 14px 18px; }
+            
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--bg2);
+                flex-direction: column;
+                padding: 20px;
+                border-bottom: 1px solid var(--border);
+                backdrop-filter: blur(14px);
+            }
+            
+            .nav-menu.active { display: flex; }
+            .hamburger { display: flex; }
+            
+            .hero { padding: 50px 16px 36px; }
+            
+            .input-wrap { flex-direction: column; }
+            .grab-btn { padding: 14px; justify-content: center; }
+            
+            .cards-grid { grid-template-columns: 1fr; }
+            .tools-grid { grid-template-columns: 1fr; }
+            .blog-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .stats-bar { gap: 16px; }
+            
+            .page-content { padding: 80px 16px 40px; }
+            .page-content h1 { font-size: 2rem; }
+        }
+        
+        @media (max-width: 480px) {
+            h1 { font-size: 1.8rem; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .lb-controls { bottom: 20px; }
+            .lb-zoom-btn { padding: 8px 14px; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ==================== LIGHTBOX ==================== -->
+<div class="lb" id="lb" onclick="closeLightbox()">
+    <button class="lb-close" onclick="closeLightbox()" aria-label="إغلاق">✕</button>
+    <div class="lb-controls">
+        <button class="lb-zoom-btn" onclick="zoomLightbox(-0.2)">➖</button>
+        <button class="lb-zoom-btn" onclick="zoomLightbox(0.2)">➕</button>
+        <button class="lb-zoom-btn" onclick="resetZoom()">↺</button>
+    </div>
+    <img id="lbImg" src="" alt="معاينة" onclick="event.stopPropagation()">
+</div>
+
+<!-- ==================== HEADER ==================== -->
+<header>
+    <a href="#" class="logo" onclick="navigateTo('home'); return false;">
+        <div class="logo-icon">🎯</div>
+        Thumb<span>Grab</span> Pro
+    </a>
+    
+    <nav class="nav-menu" id="navMenu">
+        <a href="#" onclick="navigateTo('home'); return false;" class="active" data-page="home">الرئيسية</a>
+        <a href="#" onclick="navigateTo('about'); return false;" data-page="about">عن الأداة</a>
+        <a href="#" onclick="navigateTo('contact'); return false;" data-page="contact">اتصل بنا</a>
+        <a href="#" onclick="navigateTo('faq'); return false;" data-page="faq">الأسئلة الشائعة</a>
+        <a href="#" onclick="navigateTo('blog'); return false;" data-page="blog">المدونة</a>
+        <a href="#" onclick="navigateTo('privacy'); return false;" data-page="privacy">الخصوصية</a>
+        <a href="#" onclick="navigateTo('terms'); return false;" data-page="terms">الشروط</a>
+        <a href="#" onclick="navigateTo('disclaimer'); return false;" data-page="disclaimer">إخلاء المسؤولية</a>
+    </nav>
+    
+    <div class="header-right">
+        <span class="badge">مجاني</span>
+        <button class="theme-btn" id="themeBtn" title="تغيير الثيم" aria-label="تغيير الثيم">🌙</button>
+        <button class="hamburger" id="hamburgerBtn" aria-label="القائمة">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</header>
+
+<!-- ==================== HOME PAGE ==================== -->
+<div id="page-home" class="page-section">
+    <section class="hero">
+        <div class="hero-eyebrow">
+            <span class="pulse-dot"></span>
+            مستخرج صور YouTube
+        </div>
+        <h1>حمّل <span class="grad">أي صورة مصغرة</span><br>من YouTube فوراً</h1>
+        <p class="hero-sub">الصق رابط أي فيديو من YouTube واستخرج جميع الصور المصغرة المتاحة بجميع الجودات — من SD حتى Full HD. بدون تسجيل، بدون API، مجاني بالكامل.</p>
+        
+        <div class="input-outer">
+            <div class="input-wrap">
+                <div class="yt-icon">▶</div>
+                <input type="text" id="urlInput"
+                    placeholder="https://www.youtube.com/watch?v=... أو https://youtu.be/..."
+                    autocomplete="off" spellcheck="false" dir="ltr" />
+                <button class="grab-btn" id="grabBtn">
+                    ⬇ استخراج
+                </button>
+            </div>
+            <div class="err-box" id="errBox">
+                <span class="err-icon">⚠</span>
+                <span id="errMsg"></span>
+            </div>
+        </div>
+    </section>
+
+    <div class="ad-container">
+        <div class="ad-placeholder">إعلان - 728×90</div>
+    </div>
+
+    <div class="stats-bar" id="statsBar">
+        <div class="stat"><div class="stat-num" id="sFound">0</div><div class="stat-label">صورة</div></div>
+        <div class="stat"><div class="stat-num" id="sRes">—</div><div class="stat-label">أعلى جودة</div></div>
+        <div class="stat"><div class="stat-num" id="sId">—</div><div class="stat-label">المعرف</div></div>
+    </div>
+
+    <div class="loader" id="loader">
+        <div class="spinner"></div>
+        <p>جارٍ استخراج الصور...</p>
+        <span class="loader-sub">جاري فحص جميع الجودات المتاحة</span>
+    </div>
+
+    <section id="results"></section>
+
+    <div class="empty-state" id="emptyState">
+        <div class="empty-icon">🖼️</div>
+        <h3>لا توجد صور بعد</h3>
+        <p>الصق رابط YouTube في الأعلى واضغط "استخراج"</p>
+        <div class="supported-urls">
+            <span>الروابط المدعومة:</span>
+            <code>youtube.com/watch?v=</code>
+            <code>youtu.be/</code>
+            <code>/shorts/</code>
+            <code>/live/</code>
+        </div>
+    </div>
+
+    <div class="ad-container">
+        <div class="ad-placeholder">إعلان - 970×90</div>
+    </div>
+
+    <section class="tools-section">
+        <h2>أدوات YouTube مجانية</h2>
+        <p class="section-sub">مجموعة متكاملة من الأدوات المجانية لصناع المحتوى</p>
+        <div class="tools-grid">
+            <a href="#" class="tool-card" onclick="navigateTo('home'); return false;">
+                <div class="tool-icon">🔗</div>
+                <h3>مستخرج الصور المصغرة</h3>
+                <p>استخراج جميع صور YouTube بجودات متعددة</p>
+            </a>
+            <a href="#" class="tool-card" onclick="navigateTo('home'); return false;">
+                <div class="tool-icon">🎨</div>
+                <h3>صانع الصور المصغرة</h3>
+                <p>أضف نصوص وتأثيرات على صورك</p>
+            </a>
+            <a href="#" class="tool-card" onclick="navigateTo('home'); return false;">
+                <div class="tool-icon">🔄</div>
+                <h3>محول الصور</h3>
+                <p>تحويل بين PNG و JPG و WebP</p>
+            </a>
+            <a href="#" class="tool-card" onclick="navigateTo('home'); return false;">
+                <div class="tool-icon">📐</div>
+                <h3>تغيير حجم الصور</h3>
+                <p>تغيير الأبعاد مع الحفاظ على الجودة</p>
+            </a>
+            <a href="#" class="tool-card" onclick="navigateTo('home'); return false;">
+                <div class="tool-icon">🎯</div>
+                <h3>منتقي الألوان</h3>
+                <p>استخرج الألوان من أي صورة</p>
+            </a>
+            <a href="#" class="tool-card" onclick="navigateTo('home'); return false;">
+                <div class="tool-icon">📦</div>
+                <h3>مركز التحميل</h3>
+                <p>إدارة وتحميل جميع الصور</p>
+            </a>
+            <a href="#" class="tool-card" onclick="navigateTo('home'); return false;">
+                <div class="tool-icon">🔍</div>
+                <h3>محلل الروابط</h3>
+                <p>تحليل واستخراج معرفات YouTube</p>
+            </a>
+            <a href="#" class="tool-card" onclick="navigateTo('home'); return false;">
+                <div class="tool-icon">✅</div>
+                <h3>مدقق الجودة</h3>
+                <p>مقارنة جودات الصور المختلفة</p>
+            </a>
+        </div>
+    </section>
+</div>
+
+<!-- ==================== ABOUT PAGE ==================== -->
+<div id="page-about" class="page-section" style="display:none;">
+    <div class="page-content">
+        <h1>عن <span style="color:var(--accent);">ThumbGrab Pro</span></h1>
+        <p>ThumbGrab Pro هي أداة مجانية بالكامل تتيح لك تحميل الصور المصغرة من أي فيديو على YouTube بجميع الجودات المتاحة. أنشأنا هذه الأداة لمساعدة صناع المحتوى والمسوقين والمصممين في الحصول على صور عالية الجودة بسهولة وسرعة.</p>
+        
+        <h2>مهمتنا</h2>
+        <p>نؤمن بأن الأدوات المفيدة يجب أن تكون متاحة للجميع مجاناً. مهمتنا هي توفير أفضل تجربة لتحميل صور YouTube بدون الحاجة للتسجيل أو الدفع أو استخدام أي مفاتيح API.</p>
+        
+        <h2>لماذا ThumbGrab Pro؟</h2>
+        <ul>
+            <li>مجاني بالكامل - بدون أي رسوم خفية</li>
+            <li>لا حاجة للتسجيل</li>
+            <li>لا يحتاج API أو مفاتيح</li>
+            <li>يدعم جميع جودات الصور</li>
+            <li>سريع وموثوق</li>
+            <li>يحترم خصوصيتك - لا نخزن أي بيانات</li>
+            <li>يعمل على جميع الأجهزة</li>
+        </ul>
+        
+        <h2>كيف يعمل؟</h2>
+        <p>تقوم أداتنا باستخراج معرف الفيديو من أي رابط YouTube وتصل مباشرة إلى خوادم الصور المصغرة. بما أن هذه الصور متاحة بشكل عام، يمكننا جلبها فوراً بدون أي استدعاءات API أو معالجة خلفية.</p>
+    </div>
+</div>
+
+<!-- ==================== CONTACT PAGE ==================== -->
+<div id="page-contact" class="page-section" style="display:none;">
+    <div class="page-content">
+        <h1>اتصل بنا</h1>
+        <p style="color:var(--text2); margin-bottom:32px;">لديك سؤال أو اقتراح؟ نحن هنا للمساعدة.</p>
+        
+        <form class="contact-form" id="contactForm" onsubmit="handleContact(event)">
+            <div>
+                <label>الاسم</label>
+                <input type="text" required placeholder="أدخل اسمك">
+            </div>
+            <div>
+                <label>البريد الإلكتروني</label>
+                <input type="email" required placeholder="example@email.com" dir="ltr">
+            </div>
+            <div>
+                <label>الرسالة</label>
+                <textarea required placeholder="اكتب رسالتك هنا..."></textarea>
+            </div>
+            <button type="submit">إرسال الرسالة ✉️</button>
+        </form>
+        <div id="contactSuccess" style="display:none; text-align:center; padding:40px; color:var(--green); font-size:1.2rem;">
+            ✅ تم إرسال رسالتك بنجاح! سنرد عليك قريباً.
+        </div>
+    </div>
+</div>
+
+<!-- ==================== FAQ PAGE ==================== -->
+<div id="page-faq" class="page-section" style="display:none;">
+    <div class="page-content">
+        <h1>الأسئلة الشائعة</h1>
+        <div class="faq-list">
+            <div class="faq-item">
+                <h3>هل الأداة مجانية فعلاً؟</h3>
+                <p>نعم، ThumbGrab Pro مجاني 100%. لا توجد رسوم خفية ولا تحتاج للتسجيل.</p>
+            </div>
+            <div class="faq-item">
+                <h3>هل أحتاج إلى API Key؟</h3>
+                <p>لا، أداتنا تعمل بدون أي API Key أو تسجيل. فقط الصق الرابط واحصل على الصور.</p>
+            </div>
+            <div class="faq-item">
+                <h3>ما هي أنواع الروابط المدعومة؟</h3>
+                <p>ندعم: youtube.com/watch?v=، youtu.be/، youtube.com/embed/، youtube.com/shorts/، youtube.com/live/</p>
+            </div>
+            <div class="faq-item">
+                <h3>كم عدد جودات الصور المتاحة؟</h3>
+                <p>نستخرج حتى 9 جودات: MAX HD، SD، HQ، MQ، Standard، و4 صور بديلة.</p>
+            </div>
+            <div class="faq-item">
+                <h3>هل تحتفظون ببياناتي؟</h3>
+                <p>لا، نحن لا نخزن أي بيانات. كل شيء يعمل مباشرة في متصفحك.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== BLOG PAGE ==================== -->
+<div id="page-blog" class="page-section" style="display:none;">
+    <div class="page-content">
+        <h1>المدونة</h1>
+        <div class="blog-grid">
+            <article class="blog-card">
+                <div class="blog-date">15 ديسمبر 2024</div>
+                <h3>أفضل ممارسات الصور المصغرة في YouTube</h3>
+                <p>تعرف على كيفية إنشاء صور مصغرة جذابة تزيد من نسبة النقر على فيديوهاتك.</p>
+                <a href="#" class="read-more">اقرأ المزيد →</a>
+            </article>
+            <article class="blog-card">
+                <div class="blog-date">10 ديسمبر 2024</div>
+                <h3>كيف تختار الصورة المصغرة المثالية؟</h3>
+                <p>دليل شامل لاختيار أفضل صورة مصغرة تساعد في انتشار فيديوهاتك.</p>
+                <a href="#" class="read-more">اقرأ المزيد →</a>
+            </article>
+            <article class="blog-card">
+                <div class="blog-date">5 ديسمبر 2024</div>
+                <h3>أدوات مجانية لكل صانع محتوى</h3>
+                <p>مجموعة من أفضل الأدوات المجانية التي يحتاجها كل صانع محتوى.</p>
+                <a href="#" class="read-more">اقرأ المزيد →</a>
+            </article>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== PRIVACY PAGE ==================== -->
+<div id="page-privacy" class="page-section" style="display:none;">
+    <div class="page-content">
+        <h1>سياسة الخصوصية</h1>
+        <p style="color:var(--text3);">آخر تحديث: 15 ديسمبر 2024</p>
+        <p>في ThumbGrab Pro، نأخذ خصوصيتك على محمل الجد. نوضح هنا كيف نتعامل مع معلوماتك.</p>
+        <h2>جمع المعلومات</h2>
+        <p>نحن لا نجمع أي معلومات شخصية. أداتنا تعمل بالكامل في متصفحك ولا نرسل أي بيانات إلى خوادم خارجية.</p>
+        <h2>ملفات تعريف الارتباط</h2>
+        <p>نستخدم فقط التخزين المحلي لحفظ تفضيلات الثيم (الداكن/الفاتح). لا نستخدم Cookies للتتبع.</p>
+        <h2>روابط YouTube</h2>
+        <p>عند لصق رابط YouTube، نقوم فقط باستخراج معرف الفيديو للوصول إلى الصور المصغرة المتاحة علناً.</p>
+    </div>
+</div>
+
+<!-- ==================== TERMS PAGE ==================== -->
+<div id="page-terms" class="page-section" style="display:none;">
+    <div class="page-content">
+        <h1>شروط الخدمة</h1>
+        <p style="color:var(--text3);">آخر تحديث: 15 ديسمبر 2024</p>
+        <p>باستخدام ThumbGrab Pro، فإنك توافق على الشروط التالية.</p>
+        <h2>الاستخدام المسموح</h2>
+        <p>نرحب باستخدام أداتنا للأغراض الشخصية والمهنية المشروعة. لا يجوز استخدام الأداة في أنشطة غير قانونية.</p>
+        <h2>حقوق الملكية</h2>
+        <p>الصور المصغرة التي يتم تحميلها هي ملك لأصحابها الأصليين على YouTube. أداتنا فقط تسهل الوصول إليها.</p>
+    </div>
+</div>
+
+<!-- ==================== DISCLAIMER PAGE ==================== -->
+<div id="page-disclaimer" class="page-section" style="display:none;">
+    <div class="page-content">
+        <h1>إخلاء المسؤولية</h1>
+        <p>ThumbGrab Pro هي أداة مستقلة وغير تابعة لـ YouTube أو Google. جميع العلامات التجارية مملوكة لأصحابها.</p>
+        <p>نقدم هذه الخدمة "كما هي" بدون أي ضمانات. لا نتحمل مسؤولية أي استخدام غير مناسب للصور المحملة.</p>
+        <h2>تحديثات</h2>
+        <p>قد نقوم بتحديث هذه الصفحات من وقت لآخر. يرجى مراجعتها بشكل دوري.</p>
+    </div>
+</div>
+
+<!-- ==================== FOOTER ==================== -->
+<footer>
+    <div class="footer-content">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>ThumbGrab Pro</h4>
+                <p>أداة مجانية لتحميل صور YouTube المصغرة. بدون تسجيل، بدون API، مجاني بالكامل.</p>
+            </div>
+            <div class="footer-col">
+                <h4>الصفحات</h4>
+                <a href="#" onclick="navigateTo('home'); return false;">الرئيسية</a>
+                <a href="#" onclick="navigateTo('about'); return false;">عن الأداة</a>
+                <a href="#" onclick="navigateTo('contact'); return false;">اتصل بنا</a>
+                <a href="#" onclick="navigateTo('faq'); return false;">الأسئلة الشائعة</a>
+                <a href="#" onclick="navigateTo('blog'); return false;">المدونة</a>
+            </div>
+            <div class="footer-col">
+                <h4>قانوني</h4>
+                <a href="#" onclick="navigateTo('privacy'); return false;">سياسة الخصوصية</a>
+                <a href="#" onclick="navigateTo('terms'); return false;">شروط الخدمة</a>
+                <a href="#" onclick="navigateTo('disclaimer'); return false;">إخلاء المسؤولية</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 ThumbGrab Pro. جميع الحقوق محفوظة. غير تابع لـ YouTube أو Google.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- ==================== JAVASCRIPT ==================== -->
+<script>
+// ============================================
+// THUMBGRAB PRO - COMPLETE JAVASCRIPT
+// ============================================
+
+(function() {
+    'use strict';
+
+    // ========== THEME ==========
+    let isDark = true;
+    const themeBtn = document.getElementById('themeBtn');
+
+    function initTheme() {
+        const saved = localStorage.getItem('thumbgrab-theme');
+        if (saved !== null) {
+            isDark = saved === 'dark';
+        }
+        applyTheme();
+    }
+
+    function applyTheme() {
+        document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+        if (themeBtn) themeBtn.textContent = isDark ? '🌙' : '☀️';
+        localStorage.setItem('thumbgrab-theme', isDark ? 'dark' : 'light');
+    }
+
+    if (themeBtn) {
+        themeBtn.addEventListener('click', () => {
+            isDark = !isDark;
+            applyTheme();
+        });
+    }
+
+    // ========== NAVIGATION ==========
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+    const navMenu = document.getElementById('navMenu');
+
+    if (hamburgerBtn) {
+        hamburgerBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+    }
+
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('header') && navMenu.classList.contains('active')) {
+            navMenu.classList.remove('active');
+        }
+    });
+
+    // Page Navigation
+    window.navigateTo = function(pageName) {
+        document.querySelectorAll('.page-section').forEach(p => p.style.display = 'none');
+        
+        const pageEl = document.getElementById('page-' + pageName);
+        if (pageEl) {
+            pageEl.style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        document.querySelectorAll('.nav-menu a').forEach(a => a.classList.remove('active'));
+        const activeLink = document.querySelector(`.nav-menu a[data-page="${pageName}"]`);
+        if (activeLink) activeLink.classList.add('active');
+        
+        navMenu.classList.remove('active');
+        
+        if (pageName === 'home') {
+            document.getElementById('emptyState').style.display = 'block';
+            document.getElementById('results').innerHTML = '';
+            document.getElementById('statsBar').classList.remove('show');
+            document.getElementById('errBox').classList.remove('show');
+        }
+    };
+
+    // ========== LIGHTBOX ==========
+    let currentZoom = 1;
+
+    window.openLightbox = function(src) {
+        const lb = document.getElementById('lb');
+        const img = document.getElementById('lbImg');
+        if (lb && img) {
+            img.src = src;
+            currentZoom = 1;
+            img.style.transform = 'scale(1)';
+            lb.classList.add('on');
+            document.body.style.overflow = 'hidden';
+        }
+    };
+
+    window.closeLightbox = function() {
+        const lb = document.getElementById('lb');
+        if (lb) {
+            lb.classList.remove('on');
+            document.body.style.overflow = '';
+            currentZoom = 1;
+            const img = document.getElementById('lbImg');
+            if (img) img.style.transform = 'scale(1)';
+        }
+    };
+
+    window.zoomLightbox = function(delta) {
+        const img = document.getElementById('lbImg');
+        if (img) {
+            currentZoom = Math.max(0.3, Math.min(5, currentZoom + delta));
+            img.style.transform = `scale(${currentZoom})`;
+        }
+    };
+
+    window.resetZoom = function() {
+        const img = document.getElementById('lbImg');
+        if (img) {
+            currentZoom = 1;
+            img.style.transform = 'scale(1)';
+        }
+    };
+
+    document.addEventListener('keydown', (e) => {
+        const lb = document.getElementById('lb');
+        if (lb && lb.classList.contains('on')) {
+            switch(e.key) {
+                case 'Escape': closeLightbox(); break;
+                case '+': case '=': e.preventDefault(); zoomLightbox(0.3); break;
+                case '-': e.preventDefault(); zoomLightbox(-0.3); break;
+                case '0': resetZoom(); break;
+            }
+        }
+    });
+
+    // ========== CONTACT FORM ==========
+    window.handleContact = function(e) {
+        e.preventDefault();
+        document.getElementById('contactForm').style.display = 'none';
+        document.getElementById('contactSuccess').style.display = 'block';
+    };
+
+    // ========== THUMBNAIL EXTRACTION ==========
+    function extractVideoId(url) {
+        if (!url) return null;
+        url = url.trim();
+
+        let match = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+        if (match) return { id: match[1], type: match[0].includes('youtu.be') ? 'Short URL' : 'Watch URL' };
+
+        match = url.match(/youtube\.com\/embed\/([a-zA-Z0-9_-]{11})/);
+        if (match) return { id: match[1], type: 'Embed URL' };
+
+        match = url.match(/youtube\.com\/shorts\/([a-zA-Z0-9_-]{11})/);
+        if (match) return { id: match[1], type: 'Shorts URL' };
+
+        match = url.match(/youtube\.com\/live\/([a-zA-Z0-9_-]{11})/);
+        if (match) return { id: match[1], type: 'Live URL' };
+
+        if (/^[a-zA-Z0-9_-]{11}$/.test(url)) return { id: url, type: 'Direct ID' };
+
+        return null;
+    }
+
+    const QUALITIES = [
+        { key: 'maxresdefault', label: 'MAX HD', sub: '1280×720', cls: 'maxres' },
+        { key: 'sddefault', label: 'SD', sub: '640×480', cls: 'hq' },
+        { key: 'hqdefault', label: 'HQ', sub: '480×360', cls: 'hq' },
+        { key: 'mqdefault', label: 'MQ', sub: '320×180', cls: 'mq' },
+        { key: 'default', label: 'Standard', sub: '120×90', cls: 'sd' },
+        { key: '0', label: 'Alt 0', sub: '480×360', cls: 'mq' },
+        { key: '1', label: 'Alt 1', sub: '480×360', cls: 'mq' },
+        { key: '2', label: 'Alt 2', sub: '480×360', cls: 'mq' },
+        { key: '3', label: 'Alt 3', sub: '480×360', cls: 'mq' }
+    ];
+
+    function getThumbUrl(videoId, quality) {
+        return `https://img.youtube.com/vi/${videoId}/${quality}.jpg`;
+    }
+
+    function checkImage(url, qualityKey) {
+        return new Promise((resolve) => {
+            const img = new Image();
+            const timeout = setTimeout(() => { img.src = ''; resolve(null); }, 4000);
+
+            img.onload = () => {
+                clearTimeout(timeout);
+                const isFake = qualityKey !== 'default' && img.naturalWidth === 120 && img.naturalHeight === 90;
+                resolve(isFake ? null : img);
+            };
+
+            img.onerror = () => { clearTimeout(timeout); resolve(null); };
+            img.src = url + '?_=' + Date.now();
+        });
+    }
+
+    async function downloadThumb(url, filename, btn) {
+        if (btn) { btn.disabled = true; btn.textContent = '⏳'; }
+
+        try {
+            const proxyUrl = 'https://corsproxy.io/?' + encodeURIComponent(url);
+            const resp = await fetch(proxyUrl);
+            if (!resp.ok) throw new Error('Fetch failed');
+            
+            const blob = await resp.blob();
+            const blobUrl = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = blobUrl;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            setTimeout(() => { URL.revokeObjectURL(blobUrl); a.remove(); }, 2000);
+
+            if (btn) { btn.textContent = '✓ تم'; setTimeout(() => { btn.textContent = '⬇ تحميل'; btn.disabled = false; }, 2000); }
+            return true;
+        } catch {
+            window.open(url, '_blank');
+            if (btn) { btn.textContent = '⬇ تحميل'; btn.disabled = false; }
+            return false;
+        }
+    }
+
+    async function copyUrl(text, btn) {
+        try {
+            await navigator.clipboard.writeText(text);
+            if (btn) {
+                const orig = btn.textContent;
+                btn.textContent = '✓';
+                btn.classList.add('copied');
+                setTimeout(() => { btn.textContent = orig; btn.classList.remove('copied'); }, 2000);
+            }
+        } catch {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.cssText = 'position:fixed;opacity:0;';
+            document.body.appendChild(ta);
+            ta.focus(); ta.select();
+            try { document.execCommand('copy'); if (btn) { btn.textContent = '✓'; btn.classList.add('copied'); } }
+            catch { if (btn) btn.textContent = '✗'; }
+            ta.remove();
+            if (btn) setTimeout(() => { btn.textContent = '⎘'; btn.classList.remove('copied'); }, 2000);
+        }
+    }
+
+    function createCard(q, url, videoId, idx) {
+        const card = document.createElement('div');
+        card.className = 'thumb-card';
+        card.style.animationDelay = (idx * 0.06) + 's';
+
+        card.innerHTML = `
+            <div class="img-wrap">
+                <img src="${url}" alt="${q.label}" loading="lazy" />
+                <span class="qbadge ${q.cls}">${q.label}</span>
+                <span class="res-tag">${q.sub}</span>
+            </div>
+            <div class="card-body">
+                <div class="card-name">${q.label} — ${q.sub}</div>
+                <div class="card-url" title="${url}">${url}</div>
+                <div class="card-actions">
+                    <button class="abtn open">↗ فتح</button>
+                    <button class="abtn dl">⬇ تحميل</button>
+                    <button class="abtn cp">⎘</button>
+                </div>
+            </div>
+        `;
+
+        card.querySelector('.img-wrap').onclick = () => openLightbox(url);
+        card.querySelector('.abtn.open').onclick = () => window.open(url, '_blank');
+        
+        const dlBtn = card.querySelector('.abtn.dl');
+        dlBtn.onclick = (e) => { e.stopPropagation(); downloadThumb(url, `${videoId}_${q.key}.jpg`, dlBtn); };
+        
+        const cpBtn = card.querySelector('.abtn.cp');
+        cpBtn.onclick = (e) => { e.stopPropagation(); copyUrl(url, cpBtn); };
+
+        return card;
+    }
+
+    function showError(msg) {
+        const errBox = document.getElementById('errBox');
+        const errMsg = document.getElementById('errMsg');
+        if (errBox && errMsg) {
+            errMsg.textContent = msg;
+            errBox.classList.add('show');
+        }
+    }
+
+    async function grabThumbnails() {
+        const input = document.getElementById('urlInput');
+        const errBox = document.getElementById('errBox');
+        const loader = document.getElementById('loader');
+        const results = document.getElementById('results');
+        const emptyState = document.getElementById('emptyState');
+        const statsBar = document.getElementById('statsBar');
+        const grabBtn = document.getElementById('grabBtn');
+
+        errBox.classList.remove('show');
+        results.innerHTML = '';
+        statsBar.classList.remove('show');
+        if (emptyState) emptyState.style.display = 'none';
+
+        if (!input || !input.value.trim()) {
+            showError('الرجاء لصق رابط YouTube أولاً.');
+            return;
+        }
+
+        const videoData = extractVideoId(input.value);
+        if (!videoData) {
+            showError('لم يتم العثور على معرف YouTube صالح. تأكد من الرابط.');
+            if (emptyState) emptyState.style.display = 'block';
+            return;
+        }
+
+        const videoId = videoData.id;
+        loader.classList.add('on');
+        grabBtn.disabled = true;
+
+        try {
+            const checks = await Promise.all(
+                QUALITIES.map(async q => {
+                    const url = getThumbUrl(videoId, q.key);
+                    const img = await checkImage(url, q.key);
+                    return img ? { q, url } : null;
+                })
+            );
+
+            const valid = checks.filter(Boolean);
+            loader.classList.remove('on');
+            grabBtn.disabled = false;
+
+            if (!valid.length) {
+                showError('لم يتم العثور على صور. قد يكون الفيديو خاصاً.');
+                if (emptyState) emptyState.style.display = 'block';
+                return;
+            }
+
+            document.getElementById('sFound').textContent = valid.length;
+            document.getElementById('sRes').textContent = valid[0].q.sub;
+            document.getElementById('sId').textContent = videoId;
+            statsBar.classList.add('show');
+
+            const hdr = document.createElement('div');
+            hdr.className = 'results-hdr';
+            hdr.innerHTML = `
+                <div class="results-title">📷 صور الفيديو: <code dir="ltr">${videoId}</code></div>
+                <button class="download-all-btn" id="downloadAllBtn">📥 تحميل الكل (${valid.length})</button>
+                <span class="results-count">${valid.length} جودة</span>
+            `;
+
+            const vidBar = document.createElement('div');
+            vidBar.className = 'vid-bar';
+            const urlText = input.value.length > 70 ? input.value.substring(0, 70) + '...' : input.value;
+            vidBar.innerHTML = `<span>🔗 الرابط:</span><code>${urlText}</code><span style="margin-right:auto;">📋 النوع: ${videoData.type}</span>`;
+
+            const grid = document.createElement('div');
+            grid.className = 'cards-grid';
+            valid.forEach((item, i) => grid.appendChild(createCard(item.q, item.url, videoId, i)));
+
+            results.appendChild(hdr);
+            results.appendChild(vidBar);
+            results.appendChild(grid);
+
+            document.getElementById('downloadAllBtn').addEventListener('click', async function() {
+                this.disabled = true;
+                this.textContent = '⏳ جاري التحميل...';
+                for (let i = 0; i < valid.length; i++) {
+                    await downloadThumb(valid[i].url, `${videoId}_${valid[i].q.key}.jpg`, null);
+                    await new Promise(r => setTimeout(r, 400));
+                }
+                this.textContent = '✅ تم';
+                setTimeout(() => { this.innerHTML = `📥 تحميل الكل (${valid.length})`; this.disabled = false; }, 2500);
+            });
+
+            setTimeout(() => results.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+
+        } catch (err) {
+            console.error(err);
+            loader.classList.remove('on');
+            grabBtn.disabled = false;
+            showError('حدث خطأ. حاول مرة أخرى.');
+        }
+    }
+
+    // ========== EVENT LISTENERS ==========
+    document.addEventListener('DOMContentLoaded', () => {
+        initTheme();
+
+        document.getElementById('grabBtn').addEventListener('click', grabThumbnails);
+
+        const urlInput = document.getElementById('urlInput');
+        urlInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') { e.preventDefault(); grabThumbnails(); }
+        });
+
+        urlInput.addEventListener('paste', () => {
+            setTimeout(() => { if (urlInput.value.trim()) grabThumbnails(); }, 150);
+        });
+
+        urlInput.addEventListener('input', () => {
+            document.getElementById('errBox').classList.remove('show');
+        });
+    });
+
+})();
+</script>
+
+</body>
+</html>
